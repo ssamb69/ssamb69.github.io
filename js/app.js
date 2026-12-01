@@ -96,14 +96,13 @@
   }
 
   function renderEmptyState() {
-    appsCountTag.textContent = '00 DETECTED';
+    appsCountTag.textContent = '00 GAMES';
     gameGridEl.innerHTML = `
       <div class="empty-vault">
-        <h3 class="empty-vault__title">[ NO GODOT BUILDS DETECTED IN ./godot_apps ]</h3>
+        <h3 class="empty-vault__title">[ NO GAMES AVAILABLE YET ]</h3>
         <p class="empty-vault__text">
-          Export any single-threaded Godot Web game into its own subfolder inside
-          <code>./godot_apps/&lt;game-name&gt;/</code>. Netlify automatically scans this folder on
-          deploy and adds a card here (locally, run <code>node scripts/scan-godot-apps.js</code>).
+          Drop a game folder with an <code>index.html</code> (plus optional <code>cover.png</code>
+          and <code>meta.json</code>) inside <code>./godot_apps/</code> to feature it here.
         </p>
       </div>
     `;
@@ -115,37 +114,48 @@
       return;
     }
 
-    appsCountTag.textContent = `${String(apps.length).padStart(2, '0')} DETECTED`;
+    const label = apps.length === 1 ? 'GAME' : 'GAMES';
+    appsCountTag.textContent = `${String(apps.length).padStart(2, '0')} ${label}`;
     gameGridEl.innerHTML = '';
 
     apps.forEach((app, idx) => {
       const card = document.createElement('article');
       card.className = 'game-card';
       const slotNum = String(idx + 1).padStart(2, '0');
+      const genre = app.genre || 'Arcade';
+      const gamePath = escapeHtml(app.path);
+      const safeTitle = escapeHtml(app.title);
 
-      const thumbHtml = app.thumbnail
-        ? `<img src="${escapeHtml(app.thumbnail)}" alt="${escapeHtml(app.title)}" loading="lazy" />`
-        : `<pre class="game-card__ascii-thumb" aria-hidden="true">+------------------------+\n|  ${escapeHtml(
-            app.id.toUpperCase().slice(0, 20).padEnd(20, ' ')
-          )}  |\n|    [ GODOT // WASM ]   |\n+------------------------+</pre>`;
+      const thumbInner = app.thumbnail
+        ? `<img src="${escapeHtml(app.thumbnail)}" alt="${safeTitle} cover art" loading="lazy" />`
+        : `<div class="game-card__poster" aria-hidden="true">
+             <span class="game-card__poster-eyebrow">CARTRIDGE ${slotNum}</span>
+             <span class="game-card__poster-title">${safeTitle}</span>
+             <span class="game-card__poster-play">▶ CLICK TO PLAY</span>
+           </div>`;
 
       const tagsHtml = (app.tags || [])
         .map((t) => `<span class="tag">#${escapeHtml(t)}</span>`)
         .join('');
 
+      const controlsText = app.controls ? escapeHtml(app.controls) : 'Click / Tap to play';
+
       card.innerHTML = `
-        <div class="game-card__header">
-          <span class="game-card__id">APP_${slotNum} // ${escapeHtml(app.id)}</span>
-          <span class="badge">READY</span>
-        </div>
-        <div class="game-card__thumb">${thumbHtml}</div>
+        <a href="${gamePath}" target="_blank" rel="noopener noreferrer" class="game-card__thumb" aria-label="Play ${safeTitle}">
+          ${thumbInner}
+          <span class="game-card__genre">${escapeHtml(genre)}</span>
+          <span class="game-card__thumb-cta" aria-hidden="true">▶ PLAY</span>
+        </a>
         <div class="game-card__body">
-          <h3 class="game-card__title">${escapeHtml(app.title)}</h3>
+          <div class="game-card__title-row">
+            <h3 class="game-card__title">${safeTitle}</h3>
+            <span class="game-card__slot">#${slotNum}</span>
+          </div>
           <p class="game-card__desc">${escapeHtml(app.description || '')}</p>
-          <div class="game-card__tags">${tagsHtml}</div>
+          ${tagsHtml ? `<div class="game-card__tags">${tagsHtml}</div>` : ''}
           <div class="game-card__footer">
-            <span class="game-card__engine">${escapeHtml(app.engine || 'GODOT // WASM')}</span>
-            <a href="${escapeHtml(app.path)}" target="_blank" rel="noopener noreferrer" class="btn-play">[ EXECUTE ↗ ]</a>
+            <span class="game-card__controls" title="Controls">${controlsText}</span>
+            <a href="${gamePath}" target="_blank" rel="noopener noreferrer" class="btn-play">[ PLAY ↗ ]</a>
           </div>
         </div>
       `;

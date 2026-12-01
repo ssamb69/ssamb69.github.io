@@ -65,26 +65,22 @@ function scan() {
       }
     }
 
-    // Detect optional thumbnail
+    // Detect optional cover / thumbnail artwork
     const thumbFile =
       meta.thumbnail ||
-      files.find((f) => /^(cover|thumb|thumbnail|icon)\.(png|jpg|jpeg|webp|gif)$/i.test(f)) ||
+      files.find((f) => /^(cover|thumb|thumbnail|poster|banner|preview)\.(png|jpg|jpeg|webp|gif)$/i.test(f)) ||
       null;
 
-    const hasWasm = files.some((f) => f.toLowerCase().endsWith('.wasm'));
     const htmlTitle = extractHtmlTitle(path.join(dirPath, entryHtml));
 
     apps.push({
       id: slug,
       title: meta.title || htmlTitle || formatTitle(slug),
+      genre: meta.genre || 'Arcade',
       description:
-        meta.description ||
-        (hasWasm
-          ? 'Exported Godot WebAssembly application.'
-          : 'Static HTML5 application.'),
-      controls: meta.controls || 'Click inside viewport to focus keyboard / mouse.',
-      engine: meta.engine || (hasWasm ? 'GODOT // WASM' : 'HTML5'),
-      tags: Array.isArray(meta.tags) ? meta.tags : hasWasm ? ['godot', 'wasm'] : ['web'],
+        meta.description || 'Launch and play directly in your browser.',
+      controls: meta.controls || 'Keyboard / Mouse / Touch',
+      tags: Array.isArray(meta.tags) ? meta.tags : [],
       path: `godot_apps/${slug}/${entryHtml}`,
       thumbnail: thumbFile ? `godot_apps/${slug}/${thumbFile}` : null,
     });

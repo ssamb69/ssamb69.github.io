@@ -1,0 +1,8 @@
+{
+  "title": "Flolo Birdo",
+  "genre": "Arcade",
+  "description": "Flap through orbital pipes in chaotic Wololore style. Expect sudden mid-air flips, elastic wobbles, and zero mercy.",
+  "controls": "SPACE / CLICK / TAP TO FLAP",
+  "tags": ["arcade", "flappy", "wololore"],
+  "thumbnail": "cover.png"
+}

@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-01T16:16:07.963Z",
+  "generatedAt": "2026-12-01T21:57:55.764Z",
   "count": 1,
   "apps": [
     {
       "id": "Flolo_bird",
-      "title": "Flolo birdo",
-      "description": "Exported Godot WebAssembly application.",
-      "controls": "Click inside viewport to focus keyboard / mouse.",
-      "engine": "GODOT // WASM",
+      "title": "Flolo Birdo",
+      "genre": "Arcade",
+      "description": "Flap through orbital pipes in chaotic Wololore style. Expect sudden mid-air flips, elastic wobbles, and zero mercy.",
+      "controls": "SPACE / CLICK / TAP TO FLAP",
       "tags": [
-        "godot",
-        "wasm"
+        "arcade",
+        "flappy",
+        "wololore"
       ],
       "path": "godot_apps/Flolo_bird/index.html",
-      "thumbnail": null
+      "thumbnail": "godot_apps/Flolo_bird/cover.png"
     }
   ]
 }

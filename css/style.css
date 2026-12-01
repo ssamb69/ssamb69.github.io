@@ -525,12 +525,12 @@ html[data-crt="off"] .crt-overlay {
 }
 
 /* ==========================================================================
-   PANEL 01: STYLIZED 8-BIT HOUSE HOURGLASSES
+   PANEL 01: STYLIZED 8-BIT HOUSE HOURGLASSES (TALL GOTHIC / HOGWARTS LORE)
    ========================================================================== */
 .hourglass-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
 .hourglass-card {
@@ -539,18 +539,43 @@ html[data-crt="off"] .crt-overlay {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 16px 12px 14px;
+  padding: 16px 10px 16px;
   background:
-    radial-gradient(circle at 50% 42%, var(--house-glow-soft, rgba(255, 255, 255, 0.08)), transparent 70%),
-    rgba(0, 0, 0, 0.55);
+    radial-gradient(ellipse 65% 55% at 50% 48%, var(--house-glow-soft, rgba(255, 255, 255, 0.08)), transparent 75%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.72) 100%);
   border: 2px solid var(--house-border, var(--accent-border));
   box-shadow:
-    inset 0 0 0 2px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.03),
     4px 4px 0 rgba(0, 0, 0, 0.8);
   cursor: pointer;
   user-select: none;
   outline: none;
   transition: transform 0.12s steps(2), box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.hourglass-card::before,
+.hourglass-card::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.hourglass-card::before {
+  top: 5px;
+  left: 5px;
+  border-top: 2px solid var(--house-metal, var(--house-color, var(--accent)));
+  border-left: 2px solid var(--house-metal, var(--house-color, var(--accent)));
+}
+
+.hourglass-card::after {
+  bottom: 5px;
+  right: 5px;
+  border-bottom: 2px solid var(--house-metal, var(--house-color, var(--accent)));
+  border-right: 2px solid var(--house-metal, var(--house-color, var(--accent)));
 }
 
 .hourglass-card:hover,
@@ -601,12 +626,13 @@ html[data-crt="off"] .crt-overlay {
 }
 
 .hourglass-canvas {
-  width: 144px;
-  height: 208px;
+  width: 132px;
+  height: 372px;
+  aspect-ratio: 44 / 124;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   display: block;
-  filter: drop-shadow(0 0 10px var(--house-glow, transparent));
+  filter: drop-shadow(0 0 12px var(--house-glow, transparent));
 }
 
 .hourglass-card__name {
@@ -846,53 +872,43 @@ html[data-crt="off"] .crt-overlay {
 .game-card {
   display: flex;
   flex-direction: column;
-  background: rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.78) 0%, rgba(5, 8, 12, 0.92) 100%);
   border: 2px solid var(--accent-border);
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.78);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.8);
   overflow: hidden;
   transition: transform 0.14s steps(2), box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .game-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: var(--accent-glow), 6px 6px 0 rgba(0, 0, 0, 0.85);
-}
-
-.game-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  background: rgba(0, 0, 0, 0.5);
-  border-bottom: 2px solid var(--accent-border);
-}
-
-.game-card__id {
-  color: var(--text-muted);
-}
-
-.badge {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 2px 6px;
-  text-transform: uppercase;
-  color: var(--bg);
-  background: var(--accent);
+  box-shadow: var(--accent-glow), 7px 7px 0 rgba(0, 0, 0, 0.88);
 }
 
 .game-card__thumb {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: radial-gradient(circle at 50% 45%, var(--accent-dim), #030705 80%);
+  background: radial-gradient(circle at 50% 45%, var(--accent-dim), #030705 82%);
   border-bottom: 2px solid var(--accent-border);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  text-decoration: none;
+}
+
+.game-card__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.08) 45%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
 .game-card__thumb img {
@@ -900,38 +916,133 @@ html[data-crt="off"] .crt-overlay {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease, filter 0.25s ease;
 }
 
-.game-card__ascii-thumb {
-  margin: 0;
+.game-card:hover .game-card__thumb img {
+  transform: scale(1.04);
+  filter: brightness(1.06);
+}
+
+.game-card__genre {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+}
+
+.game-card__thumb-cta {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
   font-size: 11px;
-  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.78);
+  border: 2px solid var(--accent);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.game-card:hover .game-card__thumb-cta,
+.game-card__thumb:focus-visible .game-card__thumb-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.game-card__poster {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 40%, var(--accent-dim), transparent 68%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+.game-card__poster-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.game-card__poster-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent);
   text-shadow: var(--accent-glow);
-  text-align: center;
-  padding: 10px;
-  user-select: none;
+}
+
+.game-card__poster-play {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
 }
 
 .game-card__body {
-  padding: 14px;
+  padding: 15px 16px 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
   gap: 10px;
 }
 
+.game-card__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .game-card__title {
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--accent);
   letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: var(--accent-glow);
+}
+
+.game-card__slot {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
 }
 
 .game-card__desc {
   margin: 0;
   font-size: 13px;
+  line-height: 1.55;
   color: var(--text);
   flex: 1;
 }
@@ -945,11 +1056,12 @@ html[data-crt="off"] .crt-overlay {
 .tag {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--secondary);
+  background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--accent-border);
-  padding: 2px 6px;
+  padding: 2px 7px;
 }
 
 .game-card__footer {
@@ -957,13 +1069,17 @@ html[data-crt="off"] .crt-overlay {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 10px;
+  padding-top: 12px;
+  margin-top: 2px;
   border-top: 2px dashed var(--accent-border);
 }
 
-.game-card__engine {
+.game-card__controls {
   font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
+  line-height: 1.3;
 }
 
 /* Footer */
@@ -1030,10 +1146,19 @@ html[data-crt="off"] .crt-overlay {
 @media (max-width: 920px) {
   .hourglass-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .panel__content {
+    padding: 14px 10px;
+  }
+
   .sysbar {
     padding: 10px 14px;
   }
@@ -1043,11 +1168,44 @@ html[data-crt="off"] .crt-overlay {
     display: none;
   }
 
+  /* Keep 2 tall vertical columns on mobile so hourglasses stay tall & elongated */
   .hourglass-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .hourglass-card {
+    padding: 10px 6px 12px;
+    gap: 8px;
+  }
+
+  .hourglass-canvas {
+    width: 110px;
+    height: 310px;
+  }
+
+  .hourglass-card__name {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .hourglass-card__points {
+    font-size: 18px;
+  }
+
+  .hourglass-card__crown {
+    font-size: 9px;
+    padding: 2px 4px;
   }
 
   .player-modal {
     padding: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hourglass-canvas {
+    width: 96px;
+    height: 270px;
   }
 }
