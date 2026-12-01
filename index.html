@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral" data-crt="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYS://ARCADE.NODE</title>
+  <meta name="description" content="Retro 90s cyber-terminal dashboard & Godot WebAssembly vault." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Floating 8-bit background symbols -->
+  <canvas id="bg-symbols" class="bg-symbols" aria-hidden="true"></canvas>
+
+  <!-- Subtle CRT scanline & vignette overlay (toggleable) -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="theme-flash" id="theme-flash" aria-hidden="true"></div>
+
+  <!-- Top System Bar -->
+  <header class="sysbar">
+    <div class="sysbar__left">
+      <span class="status-dot" aria-hidden="true"></span>
+      <a href="#top" class="sysbar__brand">SYS://ARCADE.NODE</a>
+      <span class="sysbar__divider">|</span>
+      <span class="sysbar__meta" id="sys-clock">00:00:00 UTC</span>
+    </div>
+
+    <nav class="sysbar__nav" aria-label="Primary">
+      <a href="#panel-hourglasses" class="nav-link">[01] HOURGLASSES</a>
+      <a href="#panel-monday" class="nav-link">[02] MONDAY?</a>
+      <a href="#panel-apps" class="nav-link">[03] GODOT_APPS</a>
+    </nav>
+
+    <div class="sysbar__controls">
+      <button type="button" class="chip-btn" id="btn-crt" title="Toggle CRT scanline effect">
+        CRT: <span id="crt-label">ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container main-stack">
+    <!-- ===================================================================
+         PANEL 01: 8-BIT 4-HOUSE HOURGLASSES
+         =================================================================== -->
+    <section id="panel-hourglasses" class="panel">
+      <div class="panel__bar">
+        <span>[01] // HOUSE_HOURGLASSES.8BIT</span>
+        <span class="panel__tag">STANDINGS</span>
+      </div>
+
+      <div class="panel__content">
+        <div class="hourglass-grid" id="hourglass-grid">
+          <!-- Rendered by js/hourglasses.js from ./HOUSE_POINTS.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANEL 02: "WHERE IS MONDAY????" LAUNCHER
+         =================================================================== -->
+    <section id="panel-monday" class="panel">
+      <div class="panel__bar">
+        <span>[02] // WHERE_IS_MONDAY.EXE</span>
+        <span class="panel__tag" id="monday-status-tag">SCANNING...</span>
+      </div>
+
+      <div class="panel__content monday-launcher">
+        <div class="monday-launcher__info">
+          <h2 class="monday-launcher__title">Where is Monday????</h2>
+          <p class="monday-launcher__desc">
+            Live global temporal radar. Renders a high-detail tactical world map with country borders,
+            illuminating every region currently trapped in <strong>Monday</strong> — everywhere else stays dark.
+          </p>
+          <div class="monday-launcher__telemetry">
+            <div class="telemetry__item">
+              <span class="telemetry__label">UTC TIME</span>
+              <span class="telemetry__val" id="monday-preview-utc">--:--:--</span>
+            </div>
+            <div class="telemetry__item">
+              <span class="telemetry__label">ACTIVE MONDAY ZONES</span>
+              <span class="telemetry__val" id="monday-preview-zones">-- / 27</span>
+            </div>
+            <div class="telemetry__item">
+              <span class="telemetry__label">RADAR STATUS</span>
+              <span class="telemetry__val" id="monday-preview-state">CHECKING...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="monday-launcher__cta">
+          <button type="button" class="btn-play btn-play--lg" id="btn-launch-monday">
+            [ LAUNCH "WHERE IS MONDAY????" ]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PANEL 03: ./godot_apps AUTO-DETECTED APPLICATIONS
+         =================================================================== -->
+    <section id="panel-apps" class="panel">
+      <div class="panel__bar">
+        <span>[03] // ./GODOT_APPS</span>
+        <span class="panel__tag" id="apps-count-tag">00 DETECTED</span>
+      </div>
+
+      <div class="panel__content">
+        <div class="game-grid" id="game-grid">
+          <!-- Populated automatically from ./godot_apps/manifest.json -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>SYS://ARCADE.NODE // STATIC BUILD</span>
+      <span>PURE HTML/CSS/JS · SINGLE-THREAD WASM READY</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: "WHERE IS MONDAY????" LIVE 8-BIT WORLD MAP APP
+       ===================================================================== -->
+  <div class="player-modal" id="monday-modal" role="dialog" aria-modal="true" aria-labelledby="monday-modal-title" hidden>
+    <div class="player-modal__backdrop" data-close-monday></div>
+    <div class="player-window panel monday-window">
+      <div class="panel__bar player-window__bar">
+        <div class="player-window__title-wrap">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="monday-modal-title">WHERE IS MONDAY????</span>
+          <span class="panel__tag" id="monday-mode-badge">LIVE</span>
+        </div>
+        <div class="player-window__actions">
+          <button type="button" class="chip-btn" id="btn-monday-sim" title="Preview the Monday wave across the globe">
+            SIMULATE MONDAY WAVE
+          </button>
+          <button type="button" class="chip-btn chip-btn--danger" id="btn-close-monday" title="Close app">
+            [X] CLOSE
+          </button>
+        </div>
+      </div>
+
+      <div class="monday-app">
+        <div class="monday-app__top">
+          <div class="monday-readout">
+            <span class="telemetry__label">CURRENT UTC</span>
+            <span class="monday-readout__val" id="monday-app-utc">--</span>
+          </div>
+          <div class="monday-readout">
+            <span class="telemetry__label">YOUR LOCAL TIME</span>
+            <span class="monday-readout__val" id="monday-app-local">--</span>
+          </div>
+          <div class="monday-readout">
+            <span class="telemetry__label">MONDAY COVERAGE</span>
+            <span class="monday-readout__val" id="monday-app-coverage">--</span>
+          </div>
+        </div>
+
+        <div class="monday-map-wrap">
+          <canvas id="monday-map-canvas" width="1200" height="600" aria-label="Tactical world map with country borders showing where it is currently Monday"></canvas>
+          <div class="monday-legend">
+            <span><i class="legend-swatch legend-swatch--on"></i> CURRENTLY MONDAY (LIT)</span>
+            <span><i class="legend-swatch legend-swatch--off"></i> NOT MONDAY (OFF)</span>
+          </div>
+        </div>
+
+        <div class="monday-clocks" id="monday-clocks">
+          <!-- Populated live by js/monday.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="HOUSE_POINTS.js"></script>
+  <script src="js/bg-symbols.js"></script>
+  <script src="js/hourglasses.js"></script>
+  <script src="js/monday.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[build]
+  command = "node scripts/scan-godot-apps.js"
+  publish = "."
+
+# Proper MIME types and caching for Godot static web exports (.wasm, .pck)
+[[headers]]
+  for = "/godot_apps/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/godot_apps/*.pck"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Cache-Control = "public, max-age=3600"
+
+# ---------------------------------------------------------------------------
+# OPTIONAL: Multi-threaded Godot Web Exports (SharedArrayBuffer)
+# Currently disabled because games are exported Single-Threaded.
+# If you switch to Multi-Threaded exports later, uncomment the block below.
+# ---------------------------------------------------------------------------
+# [[headers]]
+#   for = "/*"
+#   [headers.values]
+#     Cross-Origin-Opener-Policy = "same-origin"
+#     Cross-Origin-Embedder-Policy = "require-corp"
