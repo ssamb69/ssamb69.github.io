@@ -1,0 +1,18 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Accidental Godot editor caches / archives inside godot_apps/
+godot_apps/**/.godot/
+godot_apps/**/*.import
+godot_apps/**/*.zip
