@@ -131,6 +131,17 @@
           <span class="panel__tag" id="monday-mode-badge">LIVE</span>
         </div>
         <div class="player-window__actions">
+          <div class="monday-mode-switch" role="group" aria-label="Monday tracker scope">
+            <button type="button" class="chip-btn chip-btn--active" id="btn-monday-mode-earth">
+              EARTH
+            </button>
+            <button type="button" class="chip-btn" id="btn-monday-mode-solar" title="Check if it is Monday anywhere in the Solar System">
+              SOLAR SYSTEM
+            </button>
+            <button type="button" class="chip-btn" id="btn-monday-mode-3d" title="Interactive WebGL 3D Solar System & Earth globe">
+              3D
+            </button>
+          </div>
           <button type="button" class="chip-btn" id="btn-monday-sim" title="Preview the Monday wave across the globe">
             SIMULATE MONDAY WAVE
           </button>
@@ -143,25 +154,49 @@
       <div class="monday-app">
         <div class="monday-app__top">
           <div class="monday-readout">
-            <span class="telemetry__label">CURRENT UTC</span>
+            <span class="telemetry__label" id="monday-label-1">CURRENT UTC</span>
             <span class="monday-readout__val" id="monday-app-utc">--</span>
           </div>
           <div class="monday-readout">
-            <span class="telemetry__label">YOUR LOCAL TIME</span>
+            <span class="telemetry__label" id="monday-label-2">YOUR LOCAL TIME</span>
             <span class="monday-readout__val" id="monday-app-local">--</span>
           </div>
           <div class="monday-readout">
-            <span class="telemetry__label">MONDAY COVERAGE</span>
+            <span class="telemetry__label" id="monday-label-3">MONDAY COVERAGE</span>
             <span class="monday-readout__val" id="monday-app-coverage">--</span>
           </div>
         </div>
 
         <div class="monday-map-wrap">
           <canvas id="monday-map-canvas" width="1200" height="600" aria-label="Tactical world map with country borders showing where it is currently Monday"></canvas>
-          <div class="monday-legend">
+          <canvas id="monday-gl-canvas" width="1200" height="600" hidden aria-label="Interactive 3D Solar System and Earth Monday globe"></canvas>
+          <div class="monday-3d-bar" id="monday-3d-bar" hidden>
+            <span class="monday-3d-bar__hint" id="monday-3d-status">VIEW: SOLAR ORRERY · DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A WORLD</span>
+            <div class="monday-3d-bar__pills" id="monday-3d-pills">
+              <button type="button" class="chip-btn chip-btn--active" data-focus-body="-1">ALL SYSTEM</button>
+              <button type="button" class="chip-btn" data-focus-body="2">EARTH</button>
+              <button type="button" class="chip-btn" data-focus-body="3">MOON</button>
+              <button type="button" class="chip-btn" data-focus-body="4">MARS</button>
+              <button type="button" class="chip-btn" data-focus-body="5">JUPITER</button>
+              <button type="button" class="chip-btn" data-focus-body="6">SATURN</button>
+            </div>
+          </div>
+          <div class="monday-legend" id="monday-legend">
             <span><i class="legend-swatch legend-swatch--on"></i> CURRENTLY MONDAY (LIT)</span>
             <span><i class="legend-swatch legend-swatch--off"></i> NOT MONDAY (OFF)</span>
           </div>
+        </div>
+
+        <div class="monday-solar-note" id="monday-solar-note" hidden>
+          <p class="monday-solar-note__method">
+            <strong>METHOD:</strong> Every body starts <strong>Monday 00:00</strong> at its <code>0°</code> meridian on
+            <strong>1970-01-05 00:00 UTC</strong> (first Monday after Unix epoch). Each body's <strong>mean solar day</strong>
+            is divided into 24 local planetary hours across 360° of longitude — Monday sweeps <strong>E→W</strong> on prograde
+            worlds and <strong>W→E</strong> on retrograde worlds (Venus, Uranus, Pluto).
+          </p>
+          <p class="monday-solar-note__footnote">
+            * Includes the 8 planets, Earth's Moon, and Pluto. We ignored the moons of other planets... for now.
+          </p>
         </div>
 
         <div class="monday-clocks" id="monday-clocks">
@@ -174,6 +209,7 @@
   <script src="HOUSE_POINTS.js"></script>
   <script src="js/bg-symbols.js"></script>
   <script src="js/hourglasses.js"></script>
+  <script src="js/monday-3d.js"></script>
   <script src="js/monday.js"></script>
   <script src="js/app.js"></script>
 </body>

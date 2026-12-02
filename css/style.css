@@ -746,7 +746,8 @@ html[data-crt="off"] .crt-overlay {
   display: block;
 }
 
-#monday-map-canvas {
+#monday-map-canvas,
+#monday-gl-canvas {
   width: 100%;
   height: auto;
   aspect-ratio: 2 / 1;
@@ -755,6 +756,63 @@ html[data-crt="off"] .crt-overlay {
   cursor: crosshair;
   background: #020503;
   border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+#monday-gl-canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+#monday-gl-canvas:active {
+  cursor: grabbing;
+}
+
+#monday-map-canvas[hidden],
+#monday-gl-canvas[hidden] {
+  display: none;
+}
+
+.monday-3d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-border);
+}
+
+.monday-3d-bar[hidden] {
+  display: none;
+}
+
+.monday-3d-bar__hint {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.monday-3d-bar__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.monday-3d-bar__pills .chip-btn {
+  padding: 3px 7px;
+  font-size: 10px;
+}
+
+.clock-tile--clickable {
+  cursor: pointer;
+}
+
+.clock-tile--clickable:hover {
+  border-color: var(--accent);
+  opacity: 1;
 }
 
 .monday-legend {
@@ -835,6 +893,74 @@ html[data-crt="off"] .crt-overlay {
 .clock-tile--monday .clock-tile__day {
   color: var(--accent);
   font-weight: 800;
+}
+
+.clock-tile__meta {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.85;
+  letter-spacing: 0.04em;
+}
+
+.clock-tile__retro {
+  color: var(--secondary);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.monday-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 2px solid var(--accent-border);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.monday-mode-switch .chip-btn {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.monday-mode-switch .chip-btn + .chip-btn {
+  border-left: 2px solid var(--accent-border);
+}
+
+.monday-solar-note {
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 2px solid var(--accent-border);
+  border-left: 4px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.monday-solar-note[hidden] {
+  display: none;
+}
+
+.monday-solar-note p {
+  margin: 0;
+}
+
+.monday-solar-note strong {
+  color: var(--text);
+}
+
+.monday-solar-note code {
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.monday-solar-note__footnote {
+  font-size: 11px;
+  opacity: 0.8;
+  font-style: italic;
 }
 
 /* ==========================================================================
